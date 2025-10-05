@@ -8,8 +8,8 @@ RUN corepack enable
 # Copiar archivos de configuración
 COPY package.json yarn.lock .yarnrc.yml ./
 
-# Instalar dependencias
-RUN yarn install --frozen-lockfile
+# Instalar dependencias (comando correcto para Yarn 4.x)
+RUN yarn install --immutable
 
 # Copiar el resto de la aplicación
 COPY . .
