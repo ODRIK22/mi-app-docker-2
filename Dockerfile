@@ -2,14 +2,11 @@ FROM node:18-alpine
 
 WORKDIR /app
 
-# Habilitar Corepack para Yarn
-RUN corepack enable
-
 # Copiar archivos de configuración
-COPY package.json yarn.lock .yarnrc.yml ./
+COPY package.json yarn.lock ./
 
-# Instalar dependencias (comando correcto para Yarn 4.x)
-RUN yarn install --immutable
+# Instalar dependencias con npm (más confiable en Docker)
+RUN npm install --production
 
 # Copiar el resto de la aplicación
 COPY . .
@@ -18,4 +15,4 @@ COPY . .
 EXPOSE 3000
 
 # Comando para iniciar
-CMD ["yarn", "start"]
+CMD ["npm", "start"]
